@@ -1,0 +1,175 @@
+{
+  "programme": "Advanced Agentic AI -- Production Engineering",
+  "track": "India",
+  "module": "Module 1 -- Engineering Decisions for AI Systems",
+  "notebook": "IN01a",
+  "validation": {
+    "overall": "FAIL",
+    "results": [
+      {
+        "use_case": "Automated Returns Processing",
+        "status": "PASS",
+        "issues": []
+      },
+      {
+        "use_case": "Supplier Risk Intelligence",
+        "status": "PASS",
+        "issues": []
+      },
+      {
+        "use_case": "Store Performance Analytics Reporter",
+        "status": "PASS",
+        "issues": []
+      },
+      {
+        "use_case": "Customer Service Live Chat Assistant",
+        "status": "PASS",
+        "issues": []
+      },
+      {
+        "use_case": "YOUR USE CASE NAME HERE",
+        "status": "FAIL",
+        "issues": [
+          "Use case name is placeholder"
+        ]
+      }
+    ]
+  },
+  "decision_matrices": [
+    {
+      "use_case": "Automated Returns Processing",
+      "axis_scores": {
+        "task_complexity": 2,
+        "latency_tolerance": 1,
+        "cost_ceiling": 1,
+        "risk_tolerance": 1,
+        "update_frequency": 2
+      },
+      "total_score": 7,
+      "recommended_architecture": "Traditional Software",
+      "hybrid_override_applied": false,
+      "rationale": "Low complexity, strict latency, or low cost ceiling. A rule-based or deterministic pipeline is faster, cheaper, and more predictable.",
+      "arb_justification": "Architecture Decision Note: Automated Returns Processing\n\nWe recommend a Traditional Software architecture for the Automated Returns Processing use case. This decision is based on the moderate task complexity, which requires a manageable number of distinct decision points, and the relatively low update frequency, indicating a stable requirement set. However, the low latency tolerance, cost ceiling, and risk tolerance scores indicate that the system must respond quickly, be cost-effective, and produce accurate results. The Traditional Software architecture is chosen over alternative options due to its ability to meet these requirements, despite its higher development and maintenance costs. The primary risk of alternative architectures, such as Cloud-Native or Microservices, is the potential for increased complexity and latency, which would compromise the system's performance and user experience.",
+      "constraints": {
+        "latency_p95_sec": 3,
+        "cost_ceiling_per_query_usd": 0.001,
+        "daily_volume": 1000000,
+        "monthly_cost_ceiling_usd": 30000.0
+      },
+      "alternatives_considered": [
+        "Workflow (Chain)",
+        "Hybrid (Agent + Workflow)",
+        "Agent"
+      ],
+      "decision_status": "DRAFT"
+    },
+    {
+      "use_case": "Supplier Risk Intelligence",
+      "axis_scores": {
+        "task_complexity": 5,
+        "latency_tolerance": 4,
+        "cost_ceiling": 4,
+        "risk_tolerance": 3,
+        "update_frequency": 4
+      },
+      "total_score": 20,
+      "recommended_architecture": "Agent",
+      "hybrid_override_applied": false,
+      "rationale": "High complexity, dynamic branching, or rapidly changing requirements. An agent is justified -- but implement observability and cost controls from day one.",
+      "arb_justification": "Architecture Decision Note: Supplier Risk Intelligence\n\nBased on the thorough evaluation of the Supplier Risk Intelligence use case, we recommend adopting an Agent architecture to effectively manage and mitigate supplier risk. The Agent architecture is deemed optimal due to its ability to handle the high task complexity (5/5) associated with supplier risk assessment, which involves numerous distinct decision points. Additionally, the Agent architecture can accommodate the moderate latency tolerance (4/5) and update frequency (4/5) requirements of the system, while also aligning with the acceptable cost ceiling (4/5). The relatively low risk tolerance (3/5) of the system necessitates a robust architecture that can provide accurate and reliable output, which the Agent architecture is well-suited to provide. The primary risk of alternative architectures, such as a Rule-Based or Event-Driven architecture, lies in their potential inability to adapt to the dynamic and complex nature of supplier risk assessment, which could lead to inaccurate or incomplete risk assessments.",
+      "constraints": {
+        "latency_p95_sec": 1800,
+        "cost_ceiling_per_query_usd": 2.0,
+        "daily_volume": 500,
+        "monthly_cost_ceiling_usd": 30000.0
+      },
+      "alternatives_considered": [
+        "Traditional Software",
+        "Workflow (Chain)",
+        "Hybrid (Agent + Workflow)"
+      ],
+      "decision_status": "DRAFT"
+    },
+    {
+      "use_case": "Store Performance Analytics Reporter",
+      "axis_scores": {
+        "task_complexity": 3,
+        "latency_tolerance": 5,
+        "cost_ceiling": 3,
+        "risk_tolerance": 3,
+        "update_frequency": 3
+      },
+      "total_score": 17,
+      "recommended_architecture": "Workflow (Chain)",
+      "hybrid_override_applied": false,
+      "rationale": "Moderate complexity with known steps. A fixed-sequence workflow gives you LLM capability without agent overhead.",
+      "arb_justification": "Architecture Decision Note: Store Performance Analytics Reporter\n\nWe recommend implementing a Workflow (Chain) architecture for the Store Performance Analytics Reporter, as it provides a structured and sequential approach to processing complex analytics tasks. This architecture is particularly well-suited due to its high latency tolerance (5/5), allowing for the necessary processing time to generate accurate and comprehensive analytics reports. The workflow's flexibility also aligns with the moderate update frequency (3/5) of the requirements and logic, enabling efficient adaptation to changing business needs. While the task complexity (3/5) is moderate, the workflow's sequential nature helps to mitigate this challenge. The primary risk of alternative architectures, such as a Microservices-based approach, lies in the potential for increased latency and decreased data consistency due to the added complexity of inter-service communication.",
+      "constraints": {
+        "latency_p95_sec": 3600,
+        "cost_ceiling_per_query_usd": 0.5,
+        "daily_volume": 50,
+        "monthly_cost_ceiling_usd": 750.0
+      },
+      "alternatives_considered": [
+        "Traditional Software",
+        "Hybrid (Agent + Workflow)",
+        "Agent"
+      ],
+      "decision_status": "DRAFT"
+    },
+    {
+      "use_case": "Customer Service Live Chat Assistant",
+      "axis_scores": {
+        "task_complexity": 4,
+        "latency_tolerance": 2,
+        "cost_ceiling": 2,
+        "risk_tolerance": 3,
+        "update_frequency": 4
+      },
+      "total_score": 15,
+      "recommended_architecture": "Hybrid (Agent + Workflow)",
+      "hybrid_override_applied": true,
+      "rationale": "High task complexity coexists with a strict latency or cost constraint. Neither a pure agent nor a pure workflow fits: agent overhead is unacceptable on every step, but deterministic logic cannot handle all branches. A hybrid architecture uses a workflow backbone to route and handle predictable steps, with an agent sub-component invoked only for steps requiring dynamic reasoning.",
+      "arb_justification": "Architecture Decision Note: Customer Service Live Chat Assistant\n\nThis note documents the recommended architecture for the Customer Service Live Chat Assistant use case, which is a hybrid (Agent + Workflow) design. The decision to adopt a hybrid architecture is driven by the high task complexity (4/5) and the operational constraint on latency, which necessitates a more structured approach than a pure workflow can provide. The high update frequency (4/5) and moderate risk tolerance (3/5) also contribute to this decision. A pure workflow architecture is insufficient for the complex query segment due to its inability to handle the high number of distinct decision points, whereas a pure agent architecture is infeasible given the strict latency and cost constraints. The hybrid architecture divides responsibility between the workflow backbone, which provides a structured framework for decision-making, and the agent sub-component, which handles the complex query segment with a high degree of autonomy. This design strikes a balance between the need for structure and the need for flexibility, resulting in a total decision score of 15/25.",
+      "constraints": {
+        "latency_p95_sec": 3,
+        "cost_ceiling_per_query_usd": 0.002,
+        "daily_volume": 2000000,
+        "monthly_cost_ceiling_usd": 120000.0
+      },
+      "alternatives_considered": [
+        "Traditional Software",
+        "Workflow (Chain)",
+        "Agent"
+      ],
+      "decision_status": "DRAFT"
+    },
+    {
+      "use_case": "YOUR USE CASE NAME HERE",
+      "axis_scores": {
+        "task_complexity": 3,
+        "latency_tolerance": 3,
+        "cost_ceiling": 3,
+        "risk_tolerance": 3,
+        "update_frequency": 3
+      },
+      "total_score": 15,
+      "recommended_architecture": "Workflow (Chain)",
+      "hybrid_override_applied": false,
+      "rationale": "Moderate complexity with known steps. A fixed-sequence workflow gives you LLM capability without agent overhead.",
+      "arb_justification": "**Architecture Decision Note: YOUR USE CASE NAME HERE**\n\nWe recommend the Workflow (Chain) architecture for YOUR USE CASE NAME HERE, as it best aligns with the specified requirements and constraints. The Workflow (Chain) architecture is chosen due to its ability to handle the moderate complexity of the task, with a score of 3/5 on the task_complexity axis, and its suitability for scenarios with a moderate latency tolerance, as indicated by a score of 3/5 on the latency_tolerance axis. The Workflow (Chain) architecture also exhibits a cost-effective profile, with a score of 3/5 on the cost_ceiling axis, making it a suitable choice for this use case. The primary risk of alternative architectures, such as the Event-Driven architecture, lies in their potential to introduce unnecessary complexity and increased latency, which could compromise the overall performance of the system. By selecting the Workflow (Chain) architecture, we can ensure a stable and efficient solution that meets the requirements of the use case.",
+      "constraints": {
+        "latency_p95_sec": 5,
+        "cost_ceiling_per_query_usd": 0.01,
+        "daily_volume": 1000,
+        "monthly_cost_ceiling_usd": 300.0
+      },
+      "alternatives_considered": [
+        "Traditional Software",
+        "Hybrid (Agent + Workflow)",
+        "Agent"
+      ],
+      "decision_status": "DRAFT"
+    }
+  ]
+}
